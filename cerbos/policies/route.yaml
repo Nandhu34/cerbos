@@ -1,0 +1,16 @@
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: "default"
+  resource: "route"
+  rules:
+    - actions: ["add","view"]
+      effect: EFFECT_ALLOW
+      roles: ["public_user", "admin"]
+    - actions: ["update"]
+      effect : EFFECT_ALLOW
+      roles : ["manager"]
+      condition :
+        match :
+          expr:
+            request.resource.attr.id ==request.principal.attr.id 
+            
